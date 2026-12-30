@@ -1,67 +1,41 @@
 # Job-Hunting Agent
 
-An AI agent that **finds a job opening, drafts an application and tracks it**.
-It is a model, three tools and a loop. The idea came from a student in our course.
+A simple Python AI agent that reads my profile, searches for remote jobs open to Pakistan on [Himalayas](https://himalayas.app), and drafts a short cover letter locally.
 
-It never sends anything. You read the draft, fix it, and decide.
+It does not submit anything automatically. Drafts and the application tracker are saved locally under `applications/` for manual review.
 
-## Files
+## Project Structure
 
-| File | What it is |
-|---|---|
-| `agent.py` | The loop. **Read this first.** |
-| `tools.py` | The three tools: read your profile, search jobs, save a draft. |
-| `profile.md` | Your skills and the job you want. **Edit this one.** |
-| `.env.example` | Template for your secret key. |
+- `agent.py` - Main agent loop that connects to the LLM and executes tool calls.
+- `tools.py` - Tool definitions (`read_profile`, `search_jobs`, `save_application`).
+- `profile.md` - My skills, projects, and target roles (no personal contact details).
+- `.env.example` - Environment variable template for the API key and model.
 
-## Run it
+## Setup & Run
 
-1. Click **Use this template → Create a new repository** (top right) to get your own copy. Make it Public.
-2. Get a free API key at [openrouter.ai/keys](https://openrouter.ai/keys). Groq works too, see `.env.example`.
-3. In a terminal (VS Code: **Terminal → New Terminal**):
+1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/job-agent.git
-   cd job-agent
-   cp .env.example .env     # Windows PowerShell: copy .env.example .env
-   # open .env and paste your key
-   uv sync                  # creates the environment and installs everything from uv.lock
-   uv run agent.py          # runs the agent
+   git clone https://github.com/chanderparkash179/chanderparkash-job-hunting-agent.git
+   cd chanderparkash-job-hunting-agent
    ```
-   Need `uv`? Install it from [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/).
-   Need `git`? [git-scm.com/downloads](https://git-scm.com/downloads).
 
-Never put your key in `agent.py` and never commit `.env`. The `.gitignore` already protects you.
+2. Create a `.env` file from `.env.example` and add your OpenRouter API key:
+   ```bash
+   cp .env.example .env
+   ```
 
-## Save your change to GitHub
+3. Install dependencies and run the agent with `uv`:
+   ```bash
+   uv sync
+   uv run agent.py
+   ```
 
-```bash
-git status                       # what did I change?
-git add .
-git commit -m "Use my own profile"
-git push
-```
-No terminal available? Open the file on GitHub, click the pencil icon, edit and commit in the browser.
+   You can also pass a custom prompt:
+   ```bash
+   uv run agent.py "Find a remote Java Spring Boot role for me"
+   ```
 
-## Stuck on a command?
+## Notes
 
-Ask your AI assistant. Tell it your operating system and paste the exact error:
-*"I'm on Windows. Give me the commands to ___ and explain each one."*
-
-## Understand it (no coding needed)
-
-Paste `agent.py` into any AI assistant and ask:
-1. "Explain this line by line for a beginner."
-2. "What happens if a tool raises an error?"
-3. "Why is there a `max_steps` limit?"
-
-## Your Week 1 assignment
-
-Make your own copy, clone it, run it with `uv`, then **change one thing**: put your own skills in `profile.md`, or change the rules in `agent.py`.
-Commit and push it, then submit your repo link in the classroom.
-
-## Good to know
-
-- Jobs come from [Himalayas](https://himalayas.app), filtered to remote jobs open to Pakistan. Living elsewhere? Change `"PK"` in `tools.py`. Always read the full job post before applying.
-- Drafts are saved in `applications/`, which stays on your computer and is not uploaded to GitHub.
-- This repo is public. Keep your phone number, email and address out of `profile.md`.
-- Free keys have daily limits. OpenRouter allows about 50 free requests a day, and one run uses around 5.
+- `.env` and `applications/` are listed in `.gitignore` so API keys and local drafts are never pushed to GitHub.
+- Job listings are fetched from the public Himalayas API filtered for `PK`.
